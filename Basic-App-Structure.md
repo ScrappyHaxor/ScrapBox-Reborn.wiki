@@ -136,7 +136,7 @@ Now for the last 4 methods of the **MyScene.cs** class
 Now that we have a scene we can register it and actually start using it via the `SceneManager`. To do so see the example below taken from the `MyApp` class example from earlier
 
 **App.cs**
-```
+```cs
 private MyScene sceneInstance;
 
 MyApp()
