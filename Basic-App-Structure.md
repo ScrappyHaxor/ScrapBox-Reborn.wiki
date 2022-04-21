@@ -1,4 +1,4 @@
-# How ScrapBox differs from the default Monogame implementation # 
+# Differences from Monogame # 
 A large difference you notice immediately if you come from Monogame is that the core "Game" class looks a bit different and is missing a few methods. But don't panic yet. It makes more sense than you think.
 
 ## The main class ## 
