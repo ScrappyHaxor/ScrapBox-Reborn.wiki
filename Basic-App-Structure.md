@@ -131,3 +131,26 @@ Now for the last 4 methods of the **MyScene.cs** class
 * `PostStackTick`: This is essentially the same as `PreStackTick` except it runs after all the layers tick method (update method) have run.
 * 'PreStackRender': Render is a word I use instead of Draw. Sounds a bit more proper. This method runs before any layers run their own render methods. Meaning this is a draw method that runs before the first layer has been drawn.
 * `PostStackRender`: This is essentially the same as `PostStackTick` except it runs after all layers render method (draw method) have run.
+
+## Registering a scene ##
+Now that we have a scene we can register it and actually start using it via the `SceneManager`. To do so see the example below taken from the `MyApp` class example from earlier
+
+**App.cs**
+```
+private MyScene sceneInstance;
+
+MyApp()
+{
+        sceneInstance = new MyScene(this); //Here we see the constructor parameter that we discussed earlier.
+        SceneManager.RegisterScene("My Scene Nickname", sceneInstance); //We will use the scene nickname later
+}
+
+protected override void Initialize()
+{
+        SceneManager.SwapScene("My Scene Nickname", LaunchArguments); //And viola its just that easy. LaunchArguments is optional.
+}
+```
+
+## What now? ## 
+
+Now you have successfully created a scene, registered it into the app and swapped to it. What now? Next we will cover actually creating objects to render onto the layers.
