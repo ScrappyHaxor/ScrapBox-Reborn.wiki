@@ -1,8 +1,8 @@
 # How ScrapBox differs from the default Monogame implementation # 
 A large difference you notice immediately if you come from Monogame is that the core "Game" class looks a bit different and is missing a few methods. But don't panic yet. It makes more sense than you think.
 
+## The main class ## 
 Take a look at these example classes:
-
 **App.cs**
 ```cs
 namespace MyGame
@@ -45,10 +45,11 @@ namespace MyGame
 
 `LoadContent`, `Update`, and `Draw` is missing. Which might make you scratch your head, where do you go to load content or draw textures if there are no methods? That's where Scenes come in. ScrapBox-Reborn's `ScrapApp` class aims to make the line between what is the main class of the app and what is a scene or level containing a bunch of layers that are being drawn. This distinction allows the framework to easily hot-swap scenes without any interference and teaches good programming practice. You may also notice that there's a method called PostInitialize. Internally, this method is just run immediately after Monogames standard `Initialize`, it's simply there to make the line between graphics initialization and app initialization clearer.
 
+## Scenes ##
+
 Now back to scenes, how do we create one?
 
 It's relatively straightforward but has a few methods that might seem confusing at first. Take a look at this sample class. 
-
 **MyScene.cs**
 ```cs
 namespace MyGame
@@ -115,6 +116,8 @@ Now, there's a lot to unpack here so let us take it one step at a time. You migh
 * `Load`: This is a new method where you load the actual level. ScrapBox's philosophy is that all variables in a scene should be null or disposed of when a scene is unloaded. This means that you create all objects that are supposed to be in the level on load in this method. 
 * `UnloadAssets`: This is a new method where any assets used are unloaded with the `AssetManager`. Note that this method is typically almost always empty as the `AssetManager` unloads assets by itself.
 * `Unload`: This is where you actually set all the instance variables to null and unload them. We don't want to promote the use of unnecessary memory between scenes.
+
+### Layer tangent ###
 
 Now before we cover the last four methods I would like to introduce two concepts. A `LayerStack` and a `Layer`, now if you are familiar with any modern photo editing software the word "layer" is probably ringing a bell. The way layers work in this framework is exactly the same as in any photo editing program. You can create layers, or use the default existing ones. By default, ScrapBox-Reborn has 3 pre-made layers: Background, Foreground, and UI. They are exactly what they sound like, a background layer for background drawing, a foreground layer for foreground objects such as the player or enemies, and a UI layer for the interface. Each layer has its own set of systems such as a `SpriteSystem` or a `CollisionSystem`. We will get into this later. 
 
