@@ -129,7 +129,7 @@ So this is basically the relationship between these concepts.
 Now for the last 4 methods of the **MyScene.cs** class
 * `PreStackTick`: Tick is a word I use instead of Update. I just like it more, for no real reason, this method runs before any layers run their own tick methods. Meaning this is an update method that runs before the first layer has been updated
 * `PostStackTick`: This is essentially the same as `PreStackTick` except it runs after all the layers tick method (update method) have run.
-* 'PreStackRender': Render is a word I use instead of Draw. Sounds a bit more proper. This method runs before any layers run their own render methods. Meaning this is a draw method that runs before the first layer has been drawn.
+* `PreStackRender`: Render is a word I use instead of Draw. Sounds a bit more proper. This method runs before any layers run their own render methods. Meaning this is a draw method that runs before the first layer has been drawn.
 * `PostStackRender`: This is essentially the same as `PostStackTick` except it runs after all layers render method (draw method) have run.
 
 ## Registering a scene ##
